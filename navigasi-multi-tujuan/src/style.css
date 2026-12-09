@@ -1,0 +1,319 @@
+/* --- RESET & VARIABEL --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success: #10b981;
+  --success-hover: #059669;
+  --warning: #f59e0b;
+  --warning-hover: #d97706;
+  --bg-sidebar: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background-color: #f1f5f9;
+  overflow: hidden; /* Mencegah scroll di body */
+}
+
+/* --- LAYOUT UTAMA --- */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- SIDEBAR KIRI --- */
+.sidebar {
+  width: 380px;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+  z-index: 1000;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.action-buttons {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.route-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.route-buttons .btn {
+  flex: 1;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline {
+  background: white;
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+}
+.btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-warning { background: var(--warning); color: white; }
+.btn-warning:hover { background: var(--warning-hover); }
+
+.icon { font-size: 1.2rem; }
+
+/* --- HASIL RUTE --- */
+.result-section {
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.empty-state {
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+.loading {
+  color: var(--primary);
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.error-state {
+  color: #ef4444;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+/* Card Hasil Rute */
+.result-summary {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.total-distance .label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--primary-hover);
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.total-distance .value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.total-distance .value small {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.list-title {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* List Titik Kunjungan */
+.route-list {
+  margin-bottom: 24px;
+}
+
+.route-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.route-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 16px;
+  bottom: -16px;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.dot.start { background: #3b82f6; border: 2px solid #bfdbfe; }
+.dot.dest { background: #ef4444; border: 2px solid #fecaca; }
+
+.route-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.route-name { font-weight: 600; font-size: 0.95rem; }
+.route-coord { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+/* List Rincian Ruas */
+.leg-list {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.leg-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-color);
+  font-size: 0.9rem;
+}
+
+.leg-item:last-child {
+  border-bottom: none;
+}
+
+.leg-dist { font-weight: 600; color: var(--text-main); }
+
+/* --- MAP KANAN --- */
+.map-container {
+  flex-grow: 1;
+  height: 100%;
+}
+
+/* --- CUSTOM MARKER LEAFLET --- */
+.custom-marker-start, .custom-marker-dest {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.marker-pin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.marker-pin.start { background: #3b82f6; border: 2px solid white; }
+.marker-pin.dest { background: #ef4444; border: 2px solid white; }
+
+/* --- FITUR BARU: OVERLAY PETA & TOMBOL GRAF --- */
+.map-container {
+  position: relative; /* Penting untuk posisi tombol melayang */
+}
+
+.map-overlay-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.btn-map-control {
+  background: white;
+  border: 2px solid var(--border-color);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-map-control:hover {
+  background: #f8fafc;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-map-control.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Penyesuaian tombol menjadi 2 kolom di sidebar */
+.action-buttons {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
