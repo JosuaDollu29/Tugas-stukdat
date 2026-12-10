@@ -7,5 +7,13 @@ Proyek ini adalah simulasi aplikasi layanan pesan antar makanan (2EZ4U) berbasis
 ## 🚀 Cara Menjalankan Aplikasi
 1. Pastikan sudah tepat berada di direktori utama proyek.
 2. Buka terminal dan jalankan perintah berikut:
+# FINAL PROJEK
+ Membuat semua Aplikasi Navigasi Multi Lokasi
+
+# Deskripsi Pjroyek
+Buatlah sebuah aplikasi navigasi dengan beberapa titik tujuan, mirip fitur multi tujuan pada Grab atau Gojek. Pengguna memilih satu titik awal dan beberapa titik tujuan di peta, lalu aplikasi menampilkan rute yang harus ditempuh.
+
+# Cara menjalankan Aplikasi
+Langsung ke web mapsnya, kemudian tentukan lokasi atau titik mana saja yang mau di tujuh bisa lebih dari 1 dan terdapat 2 mode yaitu manual dan otomatis 
    ```bash
    python frontend/app.py
