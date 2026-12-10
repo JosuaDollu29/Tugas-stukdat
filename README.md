@@ -14,6 +14,9 @@ Proyek ini adalah simulasi aplikasi layanan pesan antar makanan (2EZ4U) berbasis
 Buatlah sebuah aplikasi navigasi dengan beberapa titik tujuan, mirip fitur multi tujuan pada Grab atau Gojek. Pengguna memilih satu titik awal dan beberapa titik tujuan di peta, lalu aplikasi menampilkan rute yang harus ditempuh.
 
 # Cara menjalankan Aplikasi
-Langsung ke web mapsnya, kemudian tentukan lokasi atau titik mana saja yang mau di tujuh bisa lebih dari 1 dan terdapat 2 mode yaitu manual dan otomatis 
+Langsung ke web mapsnya, kemudian tentukan lokasi atau titik mana saja yang mau di tujuh bisa lebih dari 1 dan terdapat 2 mode yaitu manual dan otomatis.
+
+# LINK DRIVE
+https://drive.google.com/file/d/1Ni8RxnlNqdQIKaBXx2JE7M4eaxvroX4z/view?usp=sharing
    ```bash
    python frontend/app.py
